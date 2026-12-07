@@ -1,36 +1,29 @@
-import createError from 'http-errors'
 import express from 'express'
 import cookieParser from 'cookie-parser'
-import logger from 'morgan'
 import { usersRouter } from './routes/users.js'
+import { errorHandler, notFound } from './middlewares/errorHandler.js'
+import { requestLogger } from './middlewares/requestLogger.js'
+import { logger } from './utils/logger.js'
 
 const app = express()
 
-app.use(logger('dev'))
+app.use(requestLogger)
 app.use(express.json())
 app.use(express.urlencoded({ extended: false }))
 app.use(cookieParser())
 
 app.use('/users', usersRouter)
 
-// catch 404 and forward to error handler
-app.use(function (req, res, next) {
-  next(createError(404))
-})
-
-const errorHandler = (
-  err: any,
-  req: express.Request,
-  res: express.Response,
-  next: express.NextFunction,
-) => {
-  res.locals.message = err.message
-  res.locals.error = req.app.get('env') === 'development' ? err : {}
-
-  res.status(err.status || 500)
-  res.render('error')
-}
+app.use(notFound)
 app.use(errorHandler)
+
+process.on('unhandledRejection', reason =>
+  logger.error({ err: reason }, 'Unhandled rejection'),
+)
+process.on('uncaughtException', err => {
+  logger.fatal({ err }, 'Uncaught exception')
+  process.exit(1) // PM2 restarts the app
+})
 
 const PORT = process.env.PORT || 3000
 app.listen(PORT, () => {
