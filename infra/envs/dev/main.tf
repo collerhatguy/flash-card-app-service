@@ -1,4 +1,3 @@
-# envs/dev/main.tf
 terraform {
   required_providers {
     aws = {
@@ -17,4 +16,7 @@ module "api" {
   ssh_cidr          = var.ssh_cidr
   key_name          = "your-key-pair-name"
   deploy_public_key = var.deploy_public_key
+  github_oidc_subjects = [
+    "repo:collerhatguy@67057792/flash-card-app-service@1486318917:ref:refs/heads/main"
+  ]
 }
