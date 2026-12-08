@@ -1,0 +1,20 @@
+# envs/dev/main.tf
+terraform {
+  required_providers {
+    aws = {
+      source = "hashicorp/aws"
+    }
+  }
+}
+
+provider "aws" {
+  region = "us-east-2"
+}
+
+module "api" {
+  source            = "../../modules/api"
+  env               = "dev"
+  ssh_cidr          = var.ssh_cidr
+  key_name          = "your-key-pair-name"
+  deploy_public_key = var.deploy_public_key
+}
