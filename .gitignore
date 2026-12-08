@@ -1,2 +1,10 @@
 /node_modules
 Illinois Jacob Laptop.pem
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
