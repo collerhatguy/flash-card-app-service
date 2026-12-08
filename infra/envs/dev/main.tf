@@ -1,6 +1,6 @@
 terraform {
   backend "s3" {
-    bucket       = "your-state-bucket"
+    bucket       = "tf-state-276761939766-us-east-2-an"
     key          = "flashcards/dev/terraform.tfstate"
     region       = "us-east-2"
     encrypt      = true
