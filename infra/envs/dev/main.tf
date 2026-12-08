@@ -21,7 +21,7 @@ module "api" {
   source            = "../../modules/api"
   env               = "dev"
   ssh_cidr          = var.ssh_cidr
-  key_name          = "your-key-pair-name"
+  key_name          = "Illinois Jacob Laptop"
   deploy_public_key = var.deploy_public_key
   github_oidc_subjects = [
     "repo:collerhatguy@67057792/flash-card-app-service@1486318917:ref:refs/heads/main"
