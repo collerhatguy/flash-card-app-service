@@ -8,3 +8,4 @@ Illinois Jacob Laptop.pem
 *.tfvars
 !*.tfvars.example
 crash.log
+/dist
