@@ -52,11 +52,14 @@ jobs:
           ssh "${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }}" 'bash -s' <<'EOF'
           set -euo pipefail
           cd ~/flash-card-app-service
+          if [ ! -d .git ]; then
+            git clone https://github.com/collerhatguy/flash-card-app-service.git .
+          fi
           git fetch origin main
           git reset --hard origin/main
           npm ci
           npm run build
-          pm2 restart myapp --update-env
+          pm2 restart myapp --update-env || pm2 start dist/index.js --name myapp
           pm2 save
           EOF
 
