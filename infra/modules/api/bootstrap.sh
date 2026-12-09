@@ -74,3 +74,19 @@ CWAGENT
 /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl \
   -a fetch-config -m ec2 \
   -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json -s
+
+  # --- App config (non-secret; the password is fetched from Secrets Manager) ---
+cat > /home/ubuntu/app.env <<ENV
+DB_HOST=${db_host}
+DB_PORT=5432
+DB_NAME=${db_name}
+DB_SECRET_ARN=${db_secret_arn}
+AWS_REGION=${aws_region}
+DB_CA_PATH=/home/ubuntu/rds-global-bundle.pem
+ENV
+chown ubuntu:ubuntu /home/ubuntu/app.env
+chmod 600 /home/ubuntu/app.env
+
+# --- RDS CA bundle for verified TLS ---
+curl -fsSL -o /home/ubuntu/rds-global-bundle.pem https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem
+chown ubuntu:ubuntu /home/ubuntu/rds-global-bundle.pem

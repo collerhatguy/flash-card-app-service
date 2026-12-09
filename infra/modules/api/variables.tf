@@ -36,3 +36,22 @@ variable "github_oidc_subjects" {
   type        = list(string)
   description = "Allowed GitHub OIDC 'sub' claims for the deploy role"
 }
+
+variable "db_engine_version" {
+  type = string
+}
+
+variable "db_instance_class" {
+  type    = string
+  default = "db.t4g.micro"
+}
+
+variable "db_multi_az" {
+  type    = bool
+  default = false
+}
+
+variable "db_backup_retention" {
+  type    = number
+  default = 1
+}
