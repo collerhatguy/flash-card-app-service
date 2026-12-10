@@ -9,6 +9,15 @@ curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
 apt-get install -y nodejs
 npm install -g pm2
 
+# --- Swap (small instances run out of memory during npm ci) ---
+if [ ! -f /swapfile ]; then
+  fallocate -l 2G /swapfile
+  chmod 600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
+
 # --- Let the GitHub Actions deploy key in ---
 if [ -n "${deploy_public_key}" ]; then
   mkdir -p /home/ubuntu/.ssh
