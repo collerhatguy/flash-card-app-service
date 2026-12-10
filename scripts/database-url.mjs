@@ -28,6 +28,11 @@ const { SecretString } = await client.send(
 )
 const { username, password } = JSON.parse(SecretString)
 
+if (!username || !password) {
+  console.error(`Missing username or password in secret manager`)
+  process.exit(1)
+}
+
 const ssl = DB_CA_PATH
   ? `sslmode=require&sslcert=${encodeURIComponent(DB_CA_PATH)}`
   : 'sslmode=require'
