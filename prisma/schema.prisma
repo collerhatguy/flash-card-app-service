@@ -11,5 +11,33 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+  decks     Deck[]
+}
+
+model Deck {
+  id        String   @id @default(uuid())
+  title     String
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  ownerId   String
+  cards     Card[]
+  createdAt DateTime @default(now())
+
+  @@index([ownerId])
+}
+
+model Card {
+  id        String   @id @default(uuid())
+  front     String
+  back      String
+  deck      Deck     @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  deckId    String
+  createdAt DateTime @default(now())
+
+  @@index([deckId])
 }
