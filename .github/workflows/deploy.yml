@@ -18,8 +18,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx prisma generate
       - run: npm run build
+        env:
+          DATABASE_URL: postgresql://placeholder:placeholder@localhost:5432/placeholder
 
   deploy:
     needs: build
@@ -59,11 +60,10 @@ jobs:
           git fetch origin main
           git reset --hard origin/main
           npm ci
-          npm run build
-
           # Migrate (the URL exists only for this command)
           DATABASE_URL="$(node scripts/database-url.mjs)"
           export DATABASE_URL
+          npm run build
           npx prisma migrate deploy
           unset DATABASE_URL
 

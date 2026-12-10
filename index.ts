@@ -1,9 +1,9 @@
 import express from 'express'
 import cookieParser from 'cookie-parser'
-import { usersRouter } from './routes/users.js'
-import { errorHandler, notFound } from './middlewares/errorHandler.js'
-import { requestLogger } from './middlewares/requestLogger.js'
-import { logger } from './utils/logger.js'
+import { usersRouter } from './src/routes/users.js'
+import { errorHandler, notFound } from './src/middlewares/errorHandler.js'
+import { requestLogger } from './src/middlewares/requestLogger.js'
+import { logger } from './src/utils/logger.js'
 
 const app = express()
 
