@@ -18,6 +18,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npx prisma generate
       - run: npm run build
 
   deploy:
@@ -59,6 +60,13 @@ jobs:
           git reset --hard origin/main
           npm ci
           npm run build
+
+          # Migrate (the URL exists only for this command)
+          DATABASE_URL="$(node scripts/database-url.mjs)"
+          export DATABASE_URL
+          npx prisma migrate deploy
+          unset DATABASE_URL
+
           pm2 restart myapp --update-env || pm2 start dist/index.js --name myapp
           pm2 save
           EOF
