@@ -16,5 +16,8 @@
       "@/services/*": ["./src/services/*"]
     }
   },
+  "tsc-alias": {
+    "resolveFullPaths": true
+  },
   "include": ["src/**/*", "index.ts"]
 }
