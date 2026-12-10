@@ -26,4 +26,5 @@ module "api" {
   github_oidc_subjects = [
     "repo:collerhatguy@67057792/flash-card-app-service@1486318917:ref:refs/heads/main"
   ]
+  db_engine_version = "17"
 }

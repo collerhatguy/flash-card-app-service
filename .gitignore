@@ -9,3 +9,5 @@ Illinois Jacob Laptop.pem
 !*.tfvars.example
 crash.log
 /dist
+/src/generated/prisma
+.env

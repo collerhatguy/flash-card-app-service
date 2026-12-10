@@ -48,6 +48,10 @@ resource "aws_instance" "api" {
   user_data = templatefile("${path.module}/bootstrap.sh", {
     env               = var.env
     deploy_public_key = var.deploy_public_key
+    db_host           = aws_db_instance.db.address
+    db_name           = aws_db_instance.db.db_name
+    db_secret_arn     = aws_db_instance.db.master_user_secret[0].secret_arn
+    aws_region        = data.aws_region.current.region
   })
   user_data_replace_on_change = true
 
