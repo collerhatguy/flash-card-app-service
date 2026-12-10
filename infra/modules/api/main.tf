@@ -51,7 +51,7 @@ resource "aws_instance" "api" {
     db_host           = aws_db_instance.db.address
     db_name           = aws_db_instance.db.db_name
     db_secret_arn     = aws_db_instance.db.master_user_secret[0].secret_arn
-    aws_region        = data.aws_region.current.name
+    aws_region        = data.aws_region.current.region
   })
   user_data_replace_on_change = true
 
