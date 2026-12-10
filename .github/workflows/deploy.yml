@@ -60,11 +60,11 @@ jobs:
           fi
           git fetch origin main
           git reset --hard origin/main
-          npm ci
+          time npm ci --no-audit --no-fund
           # Migrate (the URL exists only for this command)
           DATABASE_URL="$(node scripts/database-url.mjs)"
           export DATABASE_URL
-          npm run build
+          time npm run build
           npx prisma migrate deploy
           unset DATABASE_URL
 
