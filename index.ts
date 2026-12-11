@@ -1,17 +1,5 @@
-import express from 'express'
-import cookieParser from 'cookie-parser'
-import { errorHandler, notFound } from '@/middlewares/errorHandler.js'
-import { requestLogger } from '@/middlewares/requestLogger.js'
 import { logger } from '@/utils/logger.js'
-
-const app = express()
-app.use(requestLogger)
-app.use(express.json())
-app.use(express.urlencoded({ extended: false }))
-app.use(cookieParser())
-
-app.use(notFound)
-app.use(errorHandler)
+import { app } from './src/app.js'
 
 process.on('unhandledRejection', reason =>
   logger.error({ err: reason }, 'Unhandled rejection'),
