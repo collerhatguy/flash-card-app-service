@@ -1,5 +1,5 @@
 import { logger } from '@/utils/logger.js'
-import { app } from './app.js'
+import { app } from './src/app.js'
 
 process.on('unhandledRejection', reason =>
   logger.error({ err: reason }, 'Unhandled rejection'),
