@@ -8,7 +8,10 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
   if (res.headersSent) return next(err)
 
   const errorId = String(req.id)
-  const status = typeof err.status === 'number' ? err.status : 500
+  const status =
+    typeof err.status === 'number' && err.status >= 400 && err.status < 600
+      ? err.status
+      : 500
 
   // the full detail (including stack) goes to the logs only
   req.log.error({ err, errorId }, 'Request failed')
