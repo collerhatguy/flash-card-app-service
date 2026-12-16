@@ -37,7 +37,7 @@ resource "aws_security_group" "api" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-    egress {
+  egress {
     from_port       = 5432
     to_port         = 5432
     protocol        = "tcp"
