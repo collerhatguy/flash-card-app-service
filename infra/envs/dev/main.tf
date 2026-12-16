@@ -28,3 +28,16 @@ module "api" {
   ]
   db_engine_version = "17"
 }
+variable "google_client_secret" {
+  type      = string
+  sensitive = true
+}
+
+module "auth" {
+  source               = "../../modules/auth"
+  env                  = "dev"
+  google_client_id     = "289920090994-lpvfosj94l7c0vnpho40sneitpaohr1j.apps.googleusercontent.com"
+  google_client_secret = var.google_client_secret
+  callback_urls        = ["flashcards-dev://"]
+  logout_urls          = ["flashcards-dev://signout"]
+}
