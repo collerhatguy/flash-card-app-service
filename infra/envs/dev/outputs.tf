@@ -1,7 +1,7 @@
-output "cognito_user_pool_id"     { value = module.auth.user_pool_id }
-output "cognito_client_id"        { value = module.auth.client_id }
-output "cognito_hosted_domain"    { value = module.auth.hosted_domain }
-output "google_redirect_uri"      { value = module.auth.google_redirect_uri }
+output "cognito_user_pool_id" { value = module.auth.user_pool_id }
+output "cognito_client_id" { value = module.auth.client_id }
+output "cognito_hosted_domain" { value = module.auth.hosted_domain }
+output "google_redirect_uri" { value = module.auth.google_redirect_uri }
 output "public_ip" {
   value = module.api.public_ip
 }
