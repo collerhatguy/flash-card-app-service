@@ -28,6 +28,9 @@ jobs:
   plan:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    env:
+      # Placeholder: the real secret isn't available to PR plans (see below)
+      TF_VAR_google_client_secret: not-available-in-plan
     steps:
       - uses: actions/checkout@v4
 
@@ -47,6 +50,8 @@ jobs:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     environment: dev
+    env:
+      TF_VAR_google_client_secret: ${{ secrets.GOOGLE_CLIENT_SECRET }}
     steps:
       - uses: actions/checkout@v4
 
